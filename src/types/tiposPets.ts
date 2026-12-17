@@ -1,9 +1,11 @@
+import EnumEspecie from "../enum/enumEspecie";
+
 type tipoPet = {
   id: number;
   nome: string;
-  especie: string;
+  especie: EnumEspecie;
   adotado: boolean;
-  idade: number;
+  dataDeNacimento: Date;
 };
 
 export default tipoPet;

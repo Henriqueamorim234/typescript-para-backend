@@ -1,18 +1,29 @@
 import { Request, Response } from "express";
 import tipoPet from "../types/tiposPets.js";
+import EnumEspecie from "../enum/enumEspecie.js";
 
 let listaDePets: tipoPet[] = [];
 
+let id = 0;
+function geraId() {
+  id = id + 1;
+  return id;
+}
+
 export default class PetsController {
   criaPet(req: Request, res: Response) {
-    const { id, adotado, especie, idade, nome } = <tipoPet>req.body;
-    const idNumber = Number(id);
-    const idExiste = listaDePets.some((p) => p.id === idNumber);
-    if (idExiste) {
-      return res.status(409).json("id já existente, tente novamente com outro");
-    }
+    const { adotado, especie, dataDeNacimento, nome } = <tipoPet>req.body;
 
-    const novoPet: tipoPet = { id: idNumber, adotado, especie, idade, nome };
+    if (!Object.values(EnumEspecie).includes(especie)) {
+      return res.status(400).json({ error: "especie invalida" });
+    }
+    const novoPet: tipoPet = {
+      id: geraId(),
+      adotado,
+      especie,
+      dataDeNacimento,
+      nome,
+    };
     listaDePets.push(novoPet);
     return res.status(201).json(novoPet);
   }
