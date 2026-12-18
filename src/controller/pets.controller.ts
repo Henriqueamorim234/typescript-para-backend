@@ -4,8 +4,6 @@ import EnumEspecie from "../enum/enumEspecie.js";
 import PetRepository from "../repositories/petRepository.js";
 import PetEntity from "../entities/pet.entity.js";
 
-let listaDePets: tipoPet[] = [];
-
 export default class PetsController {
   constructor(private repository: PetRepository) {}
 
@@ -15,11 +13,13 @@ export default class PetsController {
     if (!Object.values(EnumEspecie).includes(especie)) {
       return res.status(400).json({ error: "especie invalida" });
     }
-    const novoPet: PetEntity = new PetEntity();
-    novoPet.adotado = adotado;
-    novoPet.especie = especie;
-    novoPet.dataDeNascimento = dataDeNascimento;
-    novoPet.nome = nome;
+    const novoPet: PetEntity = new PetEntity(
+      nome,
+      especie,
+      dataDeNascimento,
+      adotado,
+    );
+
     try {
       const petSalvo = await this.repository.criaPet(novoPet);
       return res.status(201).json(petSalvo);

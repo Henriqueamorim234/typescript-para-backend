@@ -4,6 +4,7 @@
     "esModuleInterop": true,
     "noImplicitAny": true,
     "outDir": "./build",
+    "strict": true,
     "noEmitOnError": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true

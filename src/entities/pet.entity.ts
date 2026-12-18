@@ -6,11 +6,23 @@ export default class PetEntity {
   @PrimaryGeneratedColumn()
   id!: number;
   @Column()
-  nome!: string;
+  nome: string;
   @Column()
-  especie!: EnumEspecie;
+  especie: EnumEspecie;
   @Column()
-  dataDeNascimento!: Date;
+  dataDeNascimento: Date;
   @Column()
-  adotado!: Boolean;
+  adotado: Boolean;
+
+  constructor(
+    nome: string,
+    especie: EnumEspecie,
+    dataDeNascimento: Date,
+    adotado: Boolean,
+  ) {
+    this.adotado = adotado;
+    this.dataDeNascimento = dataDeNascimento;
+    this.especie = especie;
+    this.nome = nome;
+  }
 }
