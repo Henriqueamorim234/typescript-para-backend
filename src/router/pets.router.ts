@@ -1,13 +1,21 @@
 import express from "express";
 import PetsController from "../controller/pets.controller";
+import PetRepository from "../repositories/petRepository";
+import { appDataSource } from "../config/dataSource";
 
 const routerPets = express.Router();
+const petRepository = new PetRepository(
+  appDataSource.getRepository("PetEntity"),
+);
+const petsController = new PetsController(petRepository);
 
-const petsController = new PetsController();
-
-routerPets.get("/", petsController.listaPets);
-routerPets.post("/criar", petsController.criaPet);
-routerPets.put("/:id/atualizar", petsController.atualizarPets);
-routerPets.delete("/:id/deletar", petsController.deletarPet);
+routerPets.get("/", (req, res) => petsController.listaPets(req, res));
+routerPets.post("/criar", (req, res) => petsController.criaPet(req, res));
+routerPets.put("/:id/atualizar", (req, res) =>
+  petsController.atualizarPets(req, res),
+);
+routerPets.delete("/:id/deletar", (req, res) =>
+  petsController.deletarPet(req, res),
+);
 
 export default routerPets;

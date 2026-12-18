@@ -4,8 +4,8 @@ type tipoPet = {
   id: number;
   nome: string;
   especie: EnumEspecie;
-  adotado: boolean;
-  dataDeNacimento: Date;
+  adotado: Boolean;
+  dataDeNascimento: Date;
 };
 
 export default tipoPet;
