@@ -2,6 +2,7 @@ import { Repository } from "typeorm";
 import PetEntity from "../entities/pet.entity";
 import AdotanteEntity from "../entities/adotante.entity";
 import InterfacePetsRepository from "./interfaces/interfacePetsRepository";
+import EnumPort from "../enum/enumPortEspecie";
 
 export default class PetRepository implements InterfacePetsRepository {
   private repository: Repository<PetEntity>;
@@ -17,6 +18,16 @@ export default class PetRepository implements InterfacePetsRepository {
   async criaPet(pet: PetEntity): Promise<PetEntity> {
     return this.repository.save(pet);
   }
+
+  async buscaPetPeloPort(porte: EnumPort): Promise<PetEntity[] | null> {
+    const PetsFiltrados = await this.repository.find({ where: { porte } });
+    if (porte.length < 1) {
+      return null;
+    }
+
+    return PetsFiltrados;
+  }
+
   async listaPets(): Promise<PetEntity[]> {
     return await this.repository.find();
   }

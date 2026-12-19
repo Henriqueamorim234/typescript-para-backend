@@ -1,5 +1,6 @@
 import PetEntity from "../../entities/pet.entity";
 import AdotanteEntity from "../../entities/adotante.entity";
+import EnumPort from "../../enum/enumPortEspecie";
 
 export default interface InterfacePetsRepository {
   criaPet(pet: PetEntity): Promise<PetEntity>;
@@ -7,4 +8,5 @@ export default interface InterfacePetsRepository {
   atualizarPets(pet: PetEntity, id: number): Promise<PetEntity | null>;
   deletarPet(id: number): Promise<PetEntity | null>;
   adotarPet(idPet: number, idAdotante: number): Promise<AdotanteEntity | null>;
+  buscaPetPeloPort(porte: EnumPort): Promise<PetEntity[] | null>;
 }
