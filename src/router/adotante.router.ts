@@ -15,10 +15,13 @@ routerAdotante.get("/", (req, res) =>
 routerAdotante.post("/criar", (req, res) =>
   adotanteController.criaAdotante(req, res),
 );
-routerAdotante.post("/:id/atualizar", (req, res) =>
+routerAdotante.put("/:id/atualizar", (req, res) =>
   adotanteController.atualizarAdotante(req, res),
 );
-routerAdotante.post("/:id/deletar", (req, res) =>
+routerAdotante.patch("/:id/atualizar/endereco", (req, res) =>
+  adotanteController.atualizaEnderecoAdotante(req, res),
+);
+routerAdotante.delete("/:id/deletar", (req, res) =>
   adotanteController.deletarAdotante(req, res),
 );
 

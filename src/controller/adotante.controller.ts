@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import AdotanteEntity from "../entities/adotante.entity";
 import AdotanteRepository from "../repositories/adotanteRepository";
+import EnderecoEntity from "../entities/endereco.entity";
 
 export default class AdotanteController {
   constructor(private repository: AdotanteRepository) {}
@@ -42,6 +43,23 @@ export default class AdotanteController {
       return res.status(200).json({
         message: "adotante atualizado com sucesso",
         adotanteAtualizado,
+      });
+    } catch (error) {
+      return res.status(404).json("adotante não encontrado");
+    }
+  }
+
+  async atualizaEnderecoAdotante(req: Request, res: Response) {
+    try {
+      const id = Number(req.params.id);
+
+      const adotanteDeletado = await this.repository.atualizaEnderecoAdotante(
+        id,
+        req.body as EnderecoEntity,
+      );
+      return res.status(200).json({
+        message: "endereco do adotante alterado com sucesso",
+        adotanteDeletado,
       });
     } catch (error) {
       return res.status(404).json("adotante não encontrado");

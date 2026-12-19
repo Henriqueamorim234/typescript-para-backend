@@ -1,6 +1,7 @@
 import { Repository } from "typeorm";
 import AdotanteEntity from "../entities/adotante.entity";
 import interfaceAdotanteRepository from "./interfaces/interfaceAdotanteRepository";
+import EnderecoEntity from "../entities/endereco.entity";
 
 export default class AdotanteRepository implements interfaceAdotanteRepository {
   private repository: Repository<AdotanteEntity>;
@@ -27,6 +28,23 @@ export default class AdotanteRepository implements interfaceAdotanteRepository {
     }
 
     Object.assign(adotanteExistente, adotante);
+    return await this.repository.save(adotanteExistente);
+  }
+
+  async atualizaEnderecoAdotante(
+    idAdotante: number,
+    endereco: EnderecoEntity,
+  ): Promise<AdotanteEntity | null> {
+    const adotanteExistente = await this.repository.findOne({
+      where: { id: idAdotante },
+    });
+
+    if (!adotanteExistente) {
+      return null;
+    }
+
+    const novoEndereco = new EnderecoEntity(endereco.cidade, endereco.estado);
+    adotanteExistente.endereco = novoEndereco;
     return await this.repository.save(adotanteExistente);
   }
 
