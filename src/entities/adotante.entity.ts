@@ -2,10 +2,12 @@ import {
   Column,
   Entity,
   JoinColumn,
+  OneToMany,
   OneToOne,
   PrimaryGeneratedColumn,
 } from "typeorm";
 import EnderecoEntity from "./endereco.entity";
+import PetEntity from "./pet.entity";
 
 @Entity()
 export default class AdotanteEntity {
@@ -26,6 +28,8 @@ export default class AdotanteEntity {
   })
   @JoinColumn()
   endereco?: EnderecoEntity;
+  @OneToMany(() => PetEntity, (pets) => pets.adotante)
+  pets!: PetEntity[];
 
   constructor(
     nome: string,

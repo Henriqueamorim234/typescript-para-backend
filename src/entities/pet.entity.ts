@@ -1,5 +1,6 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import EnumEspecie from "../enum/enumEspecie.js";
+import AdotanteEntity from "./adotante.entity.js";
 
 @Entity()
 export default class PetEntity {
@@ -13,6 +14,8 @@ export default class PetEntity {
   dataDeNascimento: Date;
   @Column()
   adotado: Boolean;
+  @ManyToOne(() => AdotanteEntity, (adotante) => adotante.pets)
+  adotante!: AdotanteEntity;
 
   constructor(
     nome: string,

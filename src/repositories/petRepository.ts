@@ -1,11 +1,17 @@
 import { Repository } from "typeorm";
 import PetEntity from "../entities/pet.entity";
+import AdotanteEntity from "../entities/adotante.entity";
 import InterfacePetsRepository from "./interfaces/interfacePetsRepository";
 
 export default class PetRepository implements InterfacePetsRepository {
   private repository: Repository<PetEntity>;
-  constructor(repository: Repository<PetEntity>) {
+  private repositoryAdotante: Repository<AdotanteEntity>;
+  constructor(
+    repository: Repository<PetEntity>,
+    repositoryAdotante: Repository<AdotanteEntity>,
+  ) {
     this.repository = repository;
+    this.repositoryAdotante = repositoryAdotante;
   }
 
   async criaPet(pet: PetEntity): Promise<PetEntity> {
@@ -33,5 +39,31 @@ export default class PetRepository implements InterfacePetsRepository {
     await this.repository.remove(petExistente);
 
     return { ...petExistente, id };
+  }
+
+  async adotarPet(
+    idPet: number,
+    idAdotante: number,
+  ): Promise<AdotanteEntity | null> {
+    const petAdotado = await this.repository.findOne({
+      where: { id: idPet },
+    });
+
+    const adotante = await this.repositoryAdotante.findOne({
+      where: { id: idAdotante },
+    });
+
+    if (!petAdotado || !adotante) {
+      return null;
+    }
+
+    petAdotado.adotado = true;
+    petAdotado.adotante = adotante;
+    await this.repository.save(petAdotado);
+
+    return await this.repositoryAdotante.findOne({
+      where: { id: idAdotante },
+      relations: { pets: true },
+    });
   }
 }

@@ -75,4 +75,28 @@ export default class PetsController {
       console.log(error);
     }
   }
+
+  async adotarPet(req: Request, res: Response) {
+    const { petId, idAdotante } = req.params;
+
+    try {
+      const adocao = await this.repository.adotarPet(
+        Number(petId),
+        Number(idAdotante),
+      );
+
+      if (!adocao) {
+        return res
+          .status(404)
+          .json("não foi possivel achar o pet ou o adotante");
+      }
+
+      return res.status(200).json({
+        message: "adoção de pet concluida",
+        adocao,
+      });
+    } catch (error) {
+      res.status(500).json(error);
+    }
+  }
 }
