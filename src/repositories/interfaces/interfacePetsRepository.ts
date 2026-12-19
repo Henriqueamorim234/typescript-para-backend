@@ -9,4 +9,8 @@ export default interface InterfacePetsRepository {
   deletarPet(id: number): Promise<PetEntity | null>;
   adotarPet(idPet: number, idAdotante: number): Promise<AdotanteEntity | null>;
   buscaPetPeloPort(porte: EnumPort): Promise<PetEntity[] | null>;
+  buscaPetPorCampoGenerico<Tipo extends keyof PetEntity>(
+    campo: Tipo,
+    valor: PetEntity[Tipo],
+  ): Promise<PetEntity[] | null>;
 }

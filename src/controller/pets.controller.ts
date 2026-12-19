@@ -50,11 +50,33 @@ export default class PetsController {
       );
 
       if (!listaPets) {
-        res.status(404).json("não foi possivel encontrar os pets");
+        return res.status(404).json("não foi possivel encontrar os pets");
       }
 
       return res.status(200).json({
-        message: "filtro por porte concluiodo",
+        message: "filtro por porte concluido",
+        listaPets,
+      });
+    } catch (error) {
+      return res.status(500).json("erro interno no servidor");
+    }
+  }
+
+  async buscaPetPorCampoGenerico(req: Request, res: Response) {
+    const { campo, valor } = req.query;
+
+    try {
+      const listaPets = await this.repository.buscaPetPorCampoGenerico(
+        campo as keyof PetEntity,
+        valor as string,
+      );
+
+      if (!listaPets) {
+        return res.status(404).json("não foi possivel encontrar os pets");
+      }
+
+      return res.status(200).json({
+        message: "filtro concluido",
         listaPets,
       });
     } catch (error) {
@@ -82,7 +104,7 @@ export default class PetsController {
         petAtualizado: petAtualizado,
       });
     } catch (error) {
-      console.log(error);
+      return res.status(500).json({ error: "erro interno no servidor" });
     }
   }
 
@@ -100,7 +122,7 @@ export default class PetsController {
         petDeletado,
       });
     } catch (error) {
-      console.log(error);
+      return res.status(500).json({ error: "erro interno no servidor" });
     }
   }
 

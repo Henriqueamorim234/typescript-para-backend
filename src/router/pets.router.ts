@@ -14,6 +14,9 @@ routerPets.get("/", (req, res) => petsController.listaPets(req, res));
 routerPets.get("/filtrarPorte", (req, res) =>
   petsController.buscaPetPeloPort(req, res),
 );
+routerPets.get("/filtarPets", (req, res) =>
+  petsController.buscaPetPorCampoGenerico(req, res),
+);
 routerPets.post("/criar", (req, res) => petsController.criaPet(req, res));
 routerPets.put("/:id/atualizar", (req, res) =>
   petsController.atualizarPets(req, res),

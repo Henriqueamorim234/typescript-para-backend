@@ -20,12 +20,26 @@ export default class PetRepository implements InterfacePetsRepository {
   }
 
   async buscaPetPeloPort(porte: EnumPort): Promise<PetEntity[] | null> {
-    const PetsFiltrados = await this.repository.find({ where: { porte } });
-    if (porte.length < 1) {
+    const petsFiltrados = await this.repository.find({ where: { porte } });
+    if (petsFiltrados.length < 1) {
       return null;
     }
 
-    return PetsFiltrados;
+    return petsFiltrados;
+  }
+
+  async buscaPetPorCampoGenerico<Tipo extends keyof PetEntity>(
+    campo: Tipo,
+    valor: PetEntity[Tipo],
+  ): Promise<PetEntity[] | null> {
+    const petsFiltrados = await this.repository.find({
+      where: { [campo]: valor },
+    });
+    if (petsFiltrados.length < 1) {
+      return null;
+    }
+
+    return petsFiltrados;
   }
 
   async listaPets(): Promise<PetEntity[]> {
