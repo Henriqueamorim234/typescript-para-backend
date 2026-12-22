@@ -1,11 +1,17 @@
-import EnumEspecie from "../enum/enumEspecie";
+import PetEntity from "../entities/pet.entity";
 
-type tipoPet = {
-  id: number;
-  nome: string;
-  especie: EnumEspecie;
-  adotado: Boolean;
-  dataDeNascimento: Date;
+type TiposRequestBodyPet = Omit<PetEntity, "id">;
+type TiposRequestParamsPet = {
+  id?: string;
+  petId?: string;
+  idAdotante?: string;
+};
+type TiposResposnseBodyPet = {
+  data?:
+    | Pick<PetEntity, "id" | "nome" | "especie" | "porte">
+    | Pick<PetEntity, "id" | "nome" | "especie" | "porte">[];
+  error?: unknown;
+  message?: unknown;
 };
 
-export default tipoPet;
+export { TiposRequestBodyPet, TiposRequestParamsPet, TiposResposnseBodyPet };

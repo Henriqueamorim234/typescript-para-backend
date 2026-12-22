@@ -2,11 +2,19 @@ import { Request, Response } from "express";
 import AdotanteEntity from "../entities/adotante.entity";
 import AdotanteRepository from "../repositories/adotanteRepository";
 import EnderecoEntity from "../entities/endereco.entity";
+import {
+  TiposRequestBodyAdotante,
+  TiposRequestParamsAdotante,
+  TiposResposnseBodyAdotante,
+} from "../types/tiposAdotante";
 
 export default class AdotanteController {
   constructor(private repository: AdotanteRepository) {}
 
-  async criaAdotante(req: Request, res: Response) {
+  async criaAdotante(
+    req: Request<TiposRequestParamsAdotante, {}, TiposRequestBodyAdotante>,
+    res: Response<TiposResposnseBodyAdotante>,
+  ) {
     try {
       const { nome, celular, endereco, foto, senha } = <AdotanteEntity>req.body;
 
@@ -19,18 +27,37 @@ export default class AdotanteController {
       );
 
       await this.repository.criaAdotante(novoAdotante);
-      return res.status(201).json(novoAdotante);
+      return res
+        .status(201)
+        .json({ data: { id: novoAdotante.id, nome, celular } });
     } catch (error) {
-      return res.status(500).json({ error: "Erro ao criar o adotante" });
+      return res.status(404).json({ error: "erro interno do servidor " });
     }
   }
 
-  async listaAdotante(req: Request, res: Response) {
-    const listaDeAdotantes = await this.repository.listaAdotante();
-    return res.status(200).json(listaDeAdotantes);
+  async listaAdotante(
+    req: Request<TiposRequestParamsAdotante, {}, TiposRequestBodyAdotante>,
+    res: Response<TiposResposnseBodyAdotante>,
+  ) {
+    try {
+      const listaDeAdotantes = await this.repository.listaAdotante();
+      const data = listaDeAdotantes.map((a) => {
+        return {
+          id: a.id,
+          nome: a.nome,
+          celular: a.celular,
+        };
+      });
+      return res.status(200).json({ data });
+    } catch (error) {
+      return res.status(404).json({ error: "erro interno do servidor " });
+    }
   }
 
-  async atualizarAdotante(req: Request, res: Response) {
+  async atualizarAdotante(
+    req: Request<TiposRequestParamsAdotante, {}, TiposRequestBodyAdotante>,
+    res: Response<TiposResposnseBodyAdotante>,
+  ) {
     const id = Number(req.params.id);
     const dados = <AdotanteEntity>req.body;
 
@@ -40,43 +67,74 @@ export default class AdotanteController {
         id,
       );
 
+      if (!adotanteAtualizado) {
+        throw new Error();
+      }
+
       return res.status(200).json({
         message: "adotante atualizado com sucesso",
-        adotanteAtualizado,
+        data: {
+          id: adotanteAtualizado?.id,
+          nome: adotanteAtualizado.nome,
+          celular: adotanteAtualizado.celular,
+        },
       });
     } catch (error) {
-      return res.status(404).json("adotante não encontrado");
+      return res.status(404).json({ error: "erro interno do servidor " });
     }
   }
 
-  async atualizaEnderecoAdotante(req: Request, res: Response) {
+  async atualizaEnderecoAdotante(
+    req: Request<TiposRequestParamsAdotante, {}, TiposRequestBodyAdotante>,
+    res: Response<TiposResposnseBodyAdotante>,
+  ) {
     try {
       const id = Number(req.params.id);
 
-      const adotanteDeletado = await this.repository.atualizaEnderecoAdotante(
+      const adotanteAtualizado = await this.repository.atualizaEnderecoAdotante(
         id,
-        req.body as EnderecoEntity,
+        req.body.endereco as EnderecoEntity,
       );
+
+      if (!adotanteAtualizado) {
+        throw new Error();
+      }
+
       return res.status(200).json({
         message: "endereco do adotante alterado com sucesso",
-        adotanteDeletado,
+        data: {
+          id: adotanteAtualizado.id,
+          nome: adotanteAtualizado.nome,
+          celular: adotanteAtualizado.celular,
+        },
       });
     } catch (error) {
-      return res.status(404).json("adotante não encontrado");
+      return res.status(404).json({ error: "erro interno do servidor " });
     }
   }
 
-  async deletarAdotante(req: Request, res: Response) {
+  async deletarAdotante(
+    req: Request<TiposRequestParamsAdotante, {}, TiposRequestBodyAdotante>,
+    res: Response<TiposResposnseBodyAdotante>,
+  ) {
     try {
       const id = Number(req.params.id);
 
       const adotanteDeletado = await this.repository.deletarAdotante(id);
+
+      if (!adotanteDeletado) {
+        throw new Error();
+      }
       return res.status(200).json({
         message: "adotante deletado com sucesso",
-        adotanteDeletado,
+        data: {
+          id: adotanteDeletado.id,
+          nome: adotanteDeletado.nome,
+          celular: adotanteDeletado.celular,
+        },
       });
     } catch (error) {
-      return res.status(404).json("adotante não encontrado");
+      return res.status(404).json({ error: "erro interno do servidor " });
     }
   }
 }
