@@ -30,9 +30,7 @@ export default class AdotanteController {
       return res
         .status(201)
         .json({ data: { id: novoAdotante.id, nome, celular } });
-    } catch (error) {
-      return res.status(404).json({ error: "erro interno do servidor " });
-    }
+    } catch (error) {}
   }
 
   async listaAdotante(

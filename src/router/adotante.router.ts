@@ -2,17 +2,21 @@ import express from "express";
 import AdotanteController from "../controller/adotante.controller";
 import AdotanteRepository from "../repositories/adotanteRepository";
 import { appDataSource } from "../config/dataSource";
+import { middlewaresValidadorBodyAdotante } from "../middlewares/validadores/adotanteRequestBody";
+import { RequestHandler } from "express-serve-static-core";
 
 const routerAdotante = express.Router();
 const adotanteRepository = new AdotanteRepository(
   appDataSource.getRepository("AdotanteEntity"),
 );
 const adotanteController = new AdotanteController(adotanteRepository);
+const validateBody: RequestHandler = (req, res, next) =>
+  middlewaresValidadorBodyAdotante(req, res, next);
 
 routerAdotante.get("/", (req, res) =>
   adotanteController.listaAdotante(req, res),
 );
-routerAdotante.post("/criar", (req, res) =>
+routerAdotante.post("/criar", validateBody, (req, res) =>
   adotanteController.criaAdotante(req, res),
 );
 routerAdotante.put("/:id/atualizar", (req, res) =>
