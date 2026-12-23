@@ -8,6 +8,8 @@ import {
   TiposRequestParamsPet,
   TiposResposnseBodyPet,
 } from "../types/tiposPets.js";
+import { RequisicaoRuim } from "../utils/manipulaErros.js";
+import { EnumHttpStatusCode } from "../enum/enumHttpStatusCode.js";
 
 export default class PetsController {
   constructor(private repository: PetRepository) {}
@@ -20,14 +22,6 @@ export default class PetsController {
       req.body
     );
 
-    if (!Object.values(EnumEspecie).includes(especie)) {
-      return res.status(400).json({ error: "especie invalida" });
-    }
-
-    if (porte && !(porte in EnumPort)) {
-      return res.status(400).json({ error: "porte invalido" });
-    }
-
     const novoPet: PetEntity = new PetEntity(
       nome,
       especie,
@@ -36,15 +30,10 @@ export default class PetsController {
       porte,
     );
 
-    try {
-      const petSalvo = await this.repository.criaPet(novoPet);
-      return res
-        .status(201)
-        .json({ data: { id: novoPet.id, nome, especie, porte } });
-    } catch (error) {
-      console.log(error);
-      return res.status(500).json({ error: "erro ao salvar pet" });
-    }
+    await this.repository.criaPet(novoPet);
+    return res
+      .status(EnumHttpStatusCode.CREATED)
+      .json({ data: { id: novoPet.id, nome, especie, porte } });
   }
 
   async listaPets(
@@ -57,10 +46,10 @@ export default class PetsController {
         id: p.id,
         nome: p.nome,
         especie: p.especie,
-        porte: p.porte,
+        porte: p.porte !== null ? p.porte : undefined,
       };
     });
-    return res.status(200).json({ data });
+    return res.status(EnumHttpStatusCode.OK).json({ data });
   }
 
   async buscaPetPeloPort(
@@ -68,53 +57,36 @@ export default class PetsController {
     res: Response<TiposResposnseBodyPet>,
   ) {
     const { porte } = req.query;
-    try {
-      const listaPets = await this.repository.buscaPetPeloPort(
-        porte as EnumPort,
-      );
 
-      if (!listaPets) {
-        throw new Error();
-      }
+    const listaPets = await this.repository.buscaPetPeloPort(porte as EnumPort);
 
-      const data = listaPets.map((p) => {
-        return {
-          id: p.id,
-          nome: p.nome,
-          especie: p.especie,
-          porte: p.porte,
-        };
-      });
+    const data = listaPets.map((p) => {
+      return {
+        id: p.id,
+        nome: p.nome,
+        especie: p.especie,
+        porte: p.porte,
+      };
+    });
 
-      return res.status(200).json({
-        message: "filtro por porte concluido",
-        data,
-      });
-    } catch (error) {
-      return res.status(500).json({ error: "erro interno no servidor" });
-    }
+    return res.status(EnumHttpStatusCode.OK).json({
+      message: "filtro por porte concluido",
+      data,
+    });
   }
 
   async buscaPetPorCampoGenerico(req: Request, res: Response) {
     const { campo, valor } = req.query;
 
-    try {
-      const listaPets = await this.repository.buscaPetPorCampoGenerico(
-        campo as keyof PetEntity,
-        valor as string,
-      );
+    const listaPets = await this.repository.buscaPetPorCampoGenerico(
+      campo as keyof PetEntity,
+      valor as string,
+    );
 
-      if (!listaPets) {
-        return res.status(404).json("não foi possivel encontrar os pets");
-      }
-
-      return res.status(200).json({
-        message: "filtro concluido",
-        listaPets,
-      });
-    } catch (error) {
-      return res.status(500).json("erro interno no servidor");
-    }
+    return res.status(EnumHttpStatusCode.OK).json({
+      message: "filtro concluido",
+      listaPets,
+    });
   }
 
   async atualizarPets(
@@ -126,27 +98,20 @@ export default class PetsController {
     const dados = <PetEntity>req.body;
 
     if (dados.especie && !Object.values(EnumEspecie).includes(dados.especie)) {
-      return res.status(400).json({ error: "especie invalida" });
+      throw new RequisicaoRuim("especie invalida");
     }
 
-    try {
-      const petAtualizado = await this.repository.atualizarPets(dados, id);
+    const petAtualizado = await this.repository.atualizarPets(dados, id);
 
-      if (!petAtualizado) {
-        throw new Error();
-      }
-      return res.status(200).json({
-        message: "pet atualizado com sucesso",
-        data: {
-          id: petAtualizado.id,
-          nome: petAtualizado.nome,
-          especie: petAtualizado.especie,
-          porte: petAtualizado.porte,
-        },
-      });
-    } catch (error) {
-      return res.status(500).json({ error: "erro interno no servidor" });
-    }
+    return res.status(EnumHttpStatusCode.OK).json({
+      message: "pet atualizado com sucesso",
+      data: {
+        id: petAtualizado.id,
+        nome: petAtualizado.nome,
+        especie: petAtualizado.especie,
+        porte: petAtualizado.porte,
+      },
+    });
   }
 
   async deletarPet(
@@ -155,24 +120,17 @@ export default class PetsController {
   ) {
     const id = Number(req.params.id);
 
-    try {
-      const petDeletado = await this.repository.deletarPet(id);
-      if (!petDeletado) {
-        throw new Error();
-      }
+    const petDeletado = await this.repository.deletarPet(id);
 
-      return res.status(200).json({
-        message: "pet deletado com sucesso",
-        data: {
-          id: petDeletado.id,
-          nome: petDeletado.nome,
-          especie: petDeletado.especie,
-          porte: petDeletado.porte,
-        },
-      });
-    } catch (error) {
-      return res.status(500).json({ error: "erro interno no servidor" });
-    }
+    return res.status(EnumHttpStatusCode.OK).json({
+      message: "pet deletado com sucesso",
+      data: {
+        id: petDeletado.id,
+        nome: petDeletado.nome,
+        especie: petDeletado.especie,
+        porte: petDeletado.porte,
+      },
+    });
   }
 
   async adotarPet(
@@ -181,21 +139,13 @@ export default class PetsController {
   ) {
     const { petId, idAdotante } = req.params;
 
-    try {
-      const adocao = await this.repository.adotarPet(
-        Number(petId),
-        Number(idAdotante),
-      );
+    await this.repository.adotarPet(
+      Number(petId),
+      Number(idAdotante),
+    );
 
-      if (!adocao) {
-        throw new Error();
-      }
-
-      return res.status(200).json({
-        message: "adoção de pet concluida",
-      });
-    } catch (error) {
-      return res.status(500).json({ error: "erro interno no servidor" });
-    }
+    return res.status(EnumHttpStatusCode.OK).json({
+      message: "adoção de pet concluida",
+    });
   }
 }

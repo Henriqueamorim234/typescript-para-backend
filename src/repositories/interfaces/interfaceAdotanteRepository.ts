@@ -7,10 +7,10 @@ export default interface interfaceAdotanteRepository {
   atualizarAdotante(
     adotante: AdotanteEntity,
     id: number,
-  ): Promise<AdotanteEntity | null>;
-  deletarAdotante(id: number): Promise<AdotanteEntity | null>;
+  ): Promise<AdotanteEntity>;
+  deletarAdotante(id: number): Promise<AdotanteEntity>;
   atualizaEnderecoAdotante(
     idAdotante: number,
     endereco: EnderecoEntity,
-  ): Promise<AdotanteEntity | null>;
+  ): Promise<AdotanteEntity>;
 }

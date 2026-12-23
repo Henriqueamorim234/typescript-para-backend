@@ -2,10 +2,13 @@ import "reflect-metadata";
 import express, { Response } from "express";
 import router from "./router";
 import { appDataSource } from "./config/dataSource";
+import { errorMiddlewares } from "./middlewares/error";
 
 const app = express();
 app.use(express.json());
 router(app);
+
+app.use(errorMiddlewares);
 
 appDataSource
   .initialize()

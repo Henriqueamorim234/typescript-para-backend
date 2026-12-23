@@ -2,6 +2,7 @@ import { Repository } from "typeorm";
 import AdotanteEntity from "../entities/adotante.entity";
 import interfaceAdotanteRepository from "./interfaces/interfaceAdotanteRepository";
 import EnderecoEntity from "../entities/endereco.entity";
+import { NaoEncontrado } from "../utils/manipulaErros";
 
 export default class AdotanteRepository implements interfaceAdotanteRepository {
   private repository: Repository<AdotanteEntity>;
@@ -20,11 +21,11 @@ export default class AdotanteRepository implements interfaceAdotanteRepository {
   async atualizarAdotante(
     adotante: AdotanteEntity,
     id: number,
-  ): Promise<AdotanteEntity | null> {
+  ): Promise<AdotanteEntity> {
     const adotanteExistente = await this.repository.findOneBy({ id });
 
     if (!adotanteExistente) {
-      return null;
+      throw new NaoEncontrado("adotante não encontrado");
     }
 
     Object.assign(adotanteExistente, adotante);
@@ -34,13 +35,13 @@ export default class AdotanteRepository implements interfaceAdotanteRepository {
   async atualizaEnderecoAdotante(
     idAdotante: number,
     endereco: EnderecoEntity,
-  ): Promise<AdotanteEntity | null> {
+  ): Promise<AdotanteEntity> {
     const adotanteExistente = await this.repository.findOne({
       where: { id: idAdotante },
     });
 
     if (!adotanteExistente) {
-      return null;
+      throw new NaoEncontrado("adotante não encontrado");
     }
 
     const novoEndereco = new EnderecoEntity(endereco.cidade, endereco.estado);
@@ -48,10 +49,10 @@ export default class AdotanteRepository implements interfaceAdotanteRepository {
     return await this.repository.save(adotanteExistente);
   }
 
-  async deletarAdotante(id: number): Promise<AdotanteEntity | null> {
+  async deletarAdotante(id: number): Promise<AdotanteEntity> {
     const adotanteExistente = await this.repository.findOneBy({ id });
     if (!adotanteExistente) {
-      return null;
+      throw new NaoEncontrado("adotante não encontrado");
     }
 
     await this.repository.remove(adotanteExistente);
