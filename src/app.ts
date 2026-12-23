@@ -1,4 +1,5 @@
 import "reflect-metadata";
+import "express-async-errors";
 import express, { Response } from "express";
 import router from "./router";
 import { appDataSource } from "./config/dataSource";

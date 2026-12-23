@@ -2,7 +2,7 @@ import { Repository } from "typeorm";
 import AdotanteEntity from "../entities/adotante.entity";
 import interfaceAdotanteRepository from "./interfaces/interfaceAdotanteRepository";
 import EnderecoEntity from "../entities/endereco.entity";
-import { NaoEncontrado } from "../utils/manipulaErros";
+import { NaoEncontrado, RequisicaoRuim } from "../utils/manipulaErros";
 
 export default class AdotanteRepository implements interfaceAdotanteRepository {
   private repository: Repository<AdotanteEntity>;
@@ -10,7 +10,14 @@ export default class AdotanteRepository implements interfaceAdotanteRepository {
     this.repository = repository;
   }
 
+  private async verificaCelularExistente(celular: string) {
+    return await this.repository.findOne({ where: { celular } });
+  }
+
   async criaAdotante(adotante: AdotanteEntity): Promise<void> {
+    if (await this.verificaCelularExistente(adotante.celular)) {
+      throw new RequisicaoRuim("Celular já cadastrado");
+    }
     await this.repository.save(adotante);
   }
 
