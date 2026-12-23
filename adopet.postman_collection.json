@@ -1,0 +1,648 @@
+{
+  "info": {
+    "name": "Adopet API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "petId",
+      "value": "1"
+    },
+    {
+      "key": "adotanteId",
+      "value": "1"
+    },
+    {
+      "key": "abrigoId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Abrigo",
+      "item": [
+        {
+          "name": "Criar abrigo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/abrigo/criar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "abrigo",
+                "criar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Abrigo Patinhas\",\n  \"email\": \"contato@patinhas.com\",\n  \"celular\": \"11912345678\",\n  \"senha\": \"Senha@123\",\n  \"endereco\": {\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar abrigos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/abrigo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "abrigo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar abrigo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/abrigo/{{abrigoId}}/atualizar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "abrigo",
+                "{{abrigoId}}",
+                "atualizar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Abrigo Patinhas Felizes\",\n  \"email\": \"novo@patinhas.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar endereço do abrigo",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/abrigo/{{abrigoId}}/atualizar/endereco",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "abrigo",
+                "{{abrigoId}}",
+                "atualizar",
+                "endereco"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cidade\": \"Campinas\",\n  \"estado\": \"SP\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deletar abrigo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/abrigo/{{abrigoId}}/deletar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "abrigo",
+                "{{abrigoId}}",
+                "deletar"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Adotante",
+      "item": [
+        {
+          "name": "Criar adotante",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/adotante/criar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "adotante",
+                "criar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"celular\": \"11987654321\",\n  \"senha\": \"Senha@123\",\n  \"foto\": \"https://exemplo.com/foto.jpg\",\n  \"endereco\": {\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar adotantes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/adotante",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "adotante"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar adotante",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/adotante/{{adotanteId}}/atualizar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "adotante",
+                "{{adotanteId}}",
+                "atualizar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Souza\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar endereço do adotante",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/adotante/{{adotanteId}}/atualizar/endereco",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "adotante",
+                "{{adotanteId}}",
+                "atualizar",
+                "endereco"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cidade\": \"Campinas\",\n  \"estado\": \"SP\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deletar adotante",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/adotante/{{adotanteId}}/deletar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "adotante",
+                "{{adotanteId}}",
+                "deletar"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pets",
+      "item": [
+        {
+          "name": "Criar pet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pets/criar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pets",
+                "criar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Rex\",\n  \"especie\": \"cachorro\",\n  \"porte\": \"medio\",\n  \"dataDeNascimento\": \"2022-05-10\",\n  \"adotado\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar pets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pets"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar pets por porte",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pets/filtrarPorte?porte=medio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pets",
+                "filtrarPorte"
+              ],
+              "query": [
+                {
+                  "key": "porte",
+                  "value": "medio"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar pets por campo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pets/filtarPets?campo=especie&valor=cachorro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pets",
+                "filtarPets"
+              ],
+              "query": [
+                {
+                  "key": "campo",
+                  "value": "especie"
+                },
+                {
+                  "key": "valor",
+                  "value": "cachorro"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar pet",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pets/{{petId}}/atualizar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pets",
+                "{{petId}}",
+                "atualizar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Rex Atualizado\",\n  \"porte\": \"grande\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Adotar pet",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pets/{{petId}}/adotar/{{adotanteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pets",
+                "{{petId}}",
+                "adotar",
+                "{{adotanteId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar pet",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pets/{{petId}}/deletar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pets",
+                "{{petId}}",
+                "deletar"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Casos de erro",
+      "item": [
+        {
+          "name": "Criar abrigo inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/abrigo/criar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "abrigo",
+                "criar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Abrigo\",\n  \"email\": \"email-invalido\",\n  \"celular\": \"123\",\n  \"senha\": \"fraca\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Criar adotante inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/adotante/criar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "adotante",
+                "criar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria\",\n  \"celular\": \"123\",\n  \"senha\": \"fraca\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Criar pet inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pets/criar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pets",
+                "criar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Piu\",\n  \"especie\": \"passaro\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Endereço incompleto (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/abrigo/{{abrigoId}}/atualizar/endereco",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "abrigo",
+                "{{abrigoId}}",
+                "atualizar",
+                "endereco"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cidade\": \"Campinas\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar abrigo inexistente (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/abrigo/99999/atualizar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "abrigo",
+                "99999",
+                "atualizar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Teste\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deletar pet inexistente (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pets/99999/deletar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pets",
+                "99999",
+                "deletar"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

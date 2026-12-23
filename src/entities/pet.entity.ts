@@ -2,6 +2,7 @@ import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import EnumEspecie from "../enum/enumEspecie.js";
 import AdotanteEntity from "./adotante.entity.js";
 import EnumPort from "../enum/enumPortEspecie.js";
+import AbrigoEntity from "./abrigo.entity.js";
 
 @Entity()
 export default class PetEntity {
@@ -19,6 +20,8 @@ export default class PetEntity {
   adotado: Boolean;
   @ManyToOne(() => AdotanteEntity, (adotante) => adotante.pets)
   adotante!: AdotanteEntity;
+  @ManyToOne(() => AbrigoEntity, { nullable: true, cascade: true, eager: true })
+  abrigo!: AbrigoEntity;
 
   constructor(
     nome: string,

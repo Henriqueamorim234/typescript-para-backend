@@ -8,7 +8,7 @@ import EnumPort from "../../enum/enumPortEspecie";
 
 yup.setLocale(pt);
 
-const esquemaBodyPet: yup.ObjectSchema<Omit<TiposRequestBodyPet, "adotante">> =
+const esquemaBodyPet: yup.ObjectSchema<Omit<TiposRequestBodyPet, "adotante" | "abrigo">> =
   yup.object({
     nome: yup.string().defined().required(),
     especie: yup
