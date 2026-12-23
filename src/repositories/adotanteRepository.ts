@@ -55,7 +55,7 @@ export default class AdotanteRepository implements interfaceAdotanteRepository {
     }
 
     await this.repository.remove(adotanteExistente);
-
-    return { ...adotanteExistente, id };
+    adotanteExistente.id = id;
+    return adotanteExistente;
   }
 }
