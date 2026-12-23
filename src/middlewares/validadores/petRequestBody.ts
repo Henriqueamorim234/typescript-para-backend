@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { TiposRequestBodyPet } from "../../types/tiposPets";
 import * as yup from "yup";
+import tratarErroValidacaoYup from "../../utils/trataValidacaoYup";
 import { pt } from "yup-locale-pt";
 import EnumEspecie from "../../enum/enumEspecie";
 import EnumPort from "../../enum/enumPortEspecie";
@@ -24,23 +25,7 @@ const middlewaresValidadorBodyPet = async (
   res: Response,
   next: NextFunction,
 ) => {
-  let bodyValidador: Omit<TiposRequestBodyPet, "adotante">;
-  try {
-    bodyValidador = await esquemaBodyPet.validate(req.body, {
-      abortEarly: false,
-    });
-    return next();
-  } catch (error) {
-    const yupErros = error as yup.ValidationError;
-
-    const validationError: Record<string, string> = {};
-    yupErros.inner.forEach((e) => {
-      if (!e.path) return;
-      validationError[e.path] = e.message;
-    });
-
-    return res.status(400).json({ error: validationError });
-  }
+  return tratarErroValidacaoYup(esquemaBodyPet, req, res, next);
 };
 
 export { middlewaresValidadorBodyPet };

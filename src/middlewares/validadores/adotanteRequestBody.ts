@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { TiposRequestBodyAdotante } from "../../types/tiposAdotante";
 import * as yup from "yup";
+import tratarErroValidacaoYup from "../../utils/trataValidacaoYup";
 import { pt } from "yup-locale-pt";
 
 yup.setLocale(pt);
@@ -34,23 +35,7 @@ const middlewaresValidadorBodyAdotante = async (
   res: Response,
   next: NextFunction,
 ) => {
-  let bodyValidador: TiposRequestBodyAdotante;
-  try {
-    bodyValidador = await esquemaBodyAdotante.validate(req.body, {
-      abortEarly: false,
-    });
-    return next();
-  } catch (error) {
-    const yupErros = error as yup.ValidationError;
-
-    const validationError: Record<string, string> = {};
-    yupErros.inner.forEach((e) => {
-      if (!e.path) return;
-      validationError[e.path] = e.message;
-    });
-
-    return res.status(400).json({ error: validationError });
-  }
+  return tratarErroValidacaoYup(esquemaBodyAdotante, req, res, next);
 };
 
 export { middlewaresValidadorBodyAdotante };
