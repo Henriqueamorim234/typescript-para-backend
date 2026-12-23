@@ -29,7 +29,7 @@ export default class AdotanteController {
       await this.repository.criaAdotante(novoAdotante);
       return res
         .status(201)
-        .json({ data: { id: novoAdotante.id, nome, celular } });
+        .json({ data: { id: novoAdotante.id, nome, celular, endereco } });
     } catch (error) {}
   }
 
@@ -44,6 +44,7 @@ export default class AdotanteController {
           id: a.id,
           nome: a.nome,
           celular: a.celular,
+          endereco: a.endereco !== null ? a.endereco : undefined,
         };
       });
       return res.status(200).json({ data });
@@ -83,7 +84,7 @@ export default class AdotanteController {
   }
 
   async atualizaEnderecoAdotante(
-    req: Request<TiposRequestParamsAdotante, {}, TiposRequestBodyAdotante>,
+    req: Request<TiposRequestParamsAdotante, {}, EnderecoEntity>,
     res: Response<TiposResposnseBodyAdotante>,
   ) {
     try {
@@ -91,7 +92,7 @@ export default class AdotanteController {
 
       const adotanteAtualizado = await this.repository.atualizaEnderecoAdotante(
         id,
-        req.body.endereco as EnderecoEntity,
+        req.body,
       );
 
       if (!adotanteAtualizado) {
@@ -104,10 +105,14 @@ export default class AdotanteController {
           id: adotanteAtualizado.id,
           nome: adotanteAtualizado.nome,
           celular: adotanteAtualizado.celular,
+          endereco:
+            adotanteAtualizado.endereco !== null
+              ? adotanteAtualizado.endereco
+              : undefined,
         },
       });
     } catch (error) {
-      return res.status(404).json({ error: "erro interno do servidor " });
+      return res.status(500).json({ error: "erro interno do servidor " });
     }
   }
 
